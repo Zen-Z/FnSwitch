@@ -1,0 +1,335 @@
+{
+  "tabs": {
+    "home": "Accueil",
+    "genres": "Genres",
+    "program": "Séries",
+    "suggest": "Suggestions",
+    "artists": "Artistes",
+    "songs": "Chansons",
+    "search": "Recherche",
+    "downloads": "Téléchargements",
+    "dashboard": "Tableau de bord",
+    "setting": "Paramètres"
+  },
+  "home": {
+    "resume": "Continuer le visionnage",
+    "nextup": "Suivant",
+    "latest": "Ajoutés récemment"
+  },
+  "recommend": {
+    "like": "Parce que vous aimez {}",
+    "watched": "Parce que vous avez regardé {}",
+    "directed": "Réalisé par {}",
+    "starring": "Avec {}"
+  },
+  "about": {
+    "header": "A propos du logiciel",
+    "brief": "Un énième client tiers pour Jellyfin",
+    "repo_header": "Dépôt du projet"
+  },
+  "dashboard": {
+    "session": "Session",
+    "device": "Appareil",
+    "activity": "Activité",
+    "path": "Chemin",
+    "restart": "Redémarrer",
+    "confirm_restart": "Voulez-vous vraiment redémarrer Jellyfin ?",
+    "scan_all": "Actualiser toutes les médiathèques",
+    "within_minute": "Il y a moins d'une minute",
+    "minute_ago": "Il y a {} minutes",
+    "hour_ago": "Il y a {} heures"
+  },
+  "player": {
+    "subtitle": "Sous-titres",
+    "none": "Aucun",
+    "audio": "Pistes audio",
+    "common": "Général",
+    "speed": "Vitesse de lecture",
+    "quality": "Qualité vidéo",
+    "chapter": "Chapitre",
+    "auto": "Automatique",
+    "toggle": "Lecture/Pause",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "error": "Échec de lecture",
+    "episode": "Épisode",
+    "speed_up": "Vitesse actuelle : {}"
+  },
+  "ebook": {
+    "zoom": "Zoom",
+    "zoom_in": "Agrandir",
+    "zoom_out": "Réduire",
+    "single_page": "Page unique",
+    "double_page": "Double page",
+    "outline": "Sommaire",
+    "no_outline": "Aucun sommaire"
+  },
+  "danmaku": {
+    "header": "Paramètres des commentaires défilants",
+    "performance": {
+      "header": "Performances des commentaires",
+      "render": "Taille de rendu"
+    },
+    "style": {
+      "header": "Style des commentaires",
+      "font": "Type de bordure",
+      "font_stroke": "Bordure",
+      "font_incline": "Contour décalé",
+      "font_shadow": "Ombre",
+      "font_pure": "Couleur unie",
+      "area": "Zone d'affichage",
+      "area_1_4": "1/4 d'écran",
+      "area_2_4": "1/2 d'écran",
+      "area_3_4": "3/4 d'écran",
+      "area_4_4": "Plein écran",
+      "alpha": "Opacité",
+      "fontsize": "Taille de police des commentaires",
+      "line_height": "Hauteur de ligne des commentaires",
+      "speed": "Vitesse des commentaires",
+      "speed_slow_plus": "Très lente",
+      "speed_slow": "Lente",
+      "speed_fast_plus": "Très rapide",
+      "speed_fast": "Rapide",
+      "speed_moderate": "Modérée"
+    }
+  },
+  "media": {
+    "sort": "Trier",
+    "sort_by": "Trier par",
+    "filter": "Filtrer",
+    "order": "Ordre",
+    "ascending": "Ordre croissant",
+    "descending": "Ordre décroissant",
+    "name": "Nom",
+    "seasons": "Saisons",
+    "add_favorite": "Ajouter aux favoris",
+    "del_favorite": "Retirer des favoris",
+    "mark_played": "Marquer comme vu",
+    "mark_unplayed": "Marquer comme non vu",
+    "play": "Lire",
+    "intro": "Introduction",
+    "people": "Personnes",
+    "crew": "Équipe",
+    "director": "Réalisateur",
+    "writer": "Scénariste",
+    "studios": "Studios",
+    "episodes": "{} épisodes",
+    "tracks": "{} pistes",
+    "present": "Aujourd'hui",
+    "providers": "Fournisseurs",
+    "tags": "Mots-clés",
+    "media_info": "Vidéo",
+    "special": "Bonus",
+    "duration_minutes": "{} min",
+    "duration_hours_minutes": "{} h {} min",
+    "ends_at": "Se termine à {}",
+    "similar": "Titres similaires",
+    "original_title": "Titre original",
+    "date_add": "Date d'ajout",
+    "date_played": "Date de dernière lecture",
+    "premiere_date": "Date de sortie",
+    "play_count": "Nombre de lectures",
+    "rating": "Note",
+    "random": "Aléatoire",
+    "played": "Vu",
+    "unplayed": "Non vu"
+  },
+  "search": {
+    "hint": "Prise en charge des mots-clés et des premières lettres des mots-clés",
+    "clear": "Effacer",
+    "delete": "Supprimer",
+    "paste": "Coller",
+    "history": "Historique",
+    "suggest": "Suggestion",
+    "clear_history": "Confirmer la suppression de l'historique de recherche ?",
+    "no_history": "Aucune recherche récente",
+    "no_results": "Aucun résultat",
+    "genres": {
+      "movie": "Film",
+      "music": "Musiques",
+      "series": "Séries",
+      "episode": "Épisode"
+    }
+  },
+  "remote": {
+    "local": "Stockage local",
+    "folder": "Dossier",
+    "up": "Dossier parent",
+    "add": "Ajouter un serveur",
+    "type": "Type",
+    "name": "Nom",
+    "host": "Hôte",
+    "port": "Port",
+    "username": "Utilisateur",
+    "password": "Mot de passe",
+    "path": "Chemin de départ",
+    "optional": "Facultatif",
+    "test_failed": "Connexion impossible : {}",
+    "required": "Renseigne au moins le nom et l'hôte."
+  },
+  "download": {
+    "quality": "Qualité de téléchargement",
+    "original": "Qualité d'origine",
+    "start": "Télécharger",
+    "cancel": "Annuler le téléchargement",
+    "remove": "Supprimer le téléchargement",
+    "resume": "Reprendre",
+    "downloading": "Téléchargement…",
+    "completed": "Téléchargé",
+    "failed": "Échec du téléchargement",
+    "queued": "En attente",
+    "items": "éléments",
+    "no_downloads": "Aucun téléchargement",
+    "confirm_remove": "Supprimer ce téléchargement ?",
+    "confirm_cancel": "Annuler ce téléchargement ?",
+    "confirm_season": "Télécharger {} épisodes ?",
+    "play_offline": "Lire hors ligne",
+    "storage": "Stockage",
+    "storage_free": "{} libres sur {}",
+    "section_active": "En cours",
+    "section_done": "Téléchargés",
+    "remove_all": "Tout supprimer",
+    "confirm_remove_all": "Supprimer tous les téléchargements ?",
+    "empty_sub": "Les films et épisodes téléchargés se retrouvent ici, pour les regarder hors ligne."
+  },
+  "setting": {
+    "quit_hint": "L'application va bientôt se fermer, les paramètres prendront effet lors du prochain démarrage",
+    "name": "Nom",
+    "version": "Version",
+    "os": "Système d'exploitation",
+    "url": "URL",
+    "user": "Utilisateur",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "server": {
+      "header": "Serveur",
+      "connect_new": "Nouveau serveur",
+      "connect_to": "Se connecter au serveur Jellyfin",
+      "connect": "Connexion",
+      "delete": "Voulez-vous supprimer ?",
+      "signin": "Se connecter"
+    },
+    "playback": {
+      "header": "Paramètres de lecture",
+      "bottom_bar": "Afficher la barre de progression en bas",
+      "low_quality": "Décodage basse qualité (utilise moins de CPU)",
+      "in_memory_cache": "Cache en mémoire",
+      "subs_fallback": "Chargement automatique des sous-titres",
+      "vo": "Sortie vidéo",
+      "hwdec": "Décodage matériel",
+      "force_directplay": "Forcer la lecture directe",
+      "osd_on_toggle": "Afficher l'interface de contrôle lors de la pause",
+      "touch_gesture": "Activer les gestes de progression de lecture",
+      "clip_point": "Afficher la position des chapitres sur la barre de progression",
+      "transcodec": "Format de transcodage",
+      "audio_channels": "Canaux audio",
+      "video_quality": "Qualité vidéo",
+      "subsync": "Synchronisation des sous-titres"
+    },
+    "transcode": {
+      "header": "Paramètres de transcodage"
+    },
+    "control": {
+      "header": "Contrôle de lecture",
+      "tv_osd": "Contrôle OSD de style TV"
+    },
+    "filter": {
+      "mirror": "Image miroir",
+      "hflip": "Miroir horizontal",
+      "vflip": "Miroir vertical",
+      "rotation": "Rotation"
+    },
+    "aspect": {
+      "header": "Rapport d'aspect vidéo",
+      "crop": "Remplir",
+      "stretch": "Étirer",
+      "auto": "Automatique"
+    },
+    "equalizer": {
+      "header": "Égaliseur",
+      "brightness": "Luminosité",
+      "contrast": "Contraste",
+      "saturation": "Saturation",
+      "gamma": "Gamma",
+      "hue": "Teinte",
+      "reset": "Réinitialiser"
+    },
+    "network": {
+      "header": "Paramètres réseau",
+      "threads": "Nombre de threads de chargement des images",
+      "timeout": "Temps d'attente de la requête (en millisecondes)",
+      "proxy": "Serveur proxy",
+      "host": "Adresse",
+      "port": "Port"
+    },
+    "ui": {
+      "header": "Paramètres de l'interface",
+      "scale": {
+        "header": "Échelle de l’interface (redémarrage requis)",
+        "544p": "544p",
+        "720p": "720p",
+        "900p": "900p",
+        "1080p": "1080p"
+      },
+      "vsync": "Synchronisation verticale",
+      "show_fps": "Afficher les FPS"
+    },
+    "tutorial": {
+      "header": "Tutoriel d'utilisation",
+      "open": "Installer l'icône",
+      "error": "Erreur dans le logiciel ou certaines fonctionnalités indisponibles",
+      "hot_key": "Description des raccourcis clavier cachés",
+      "font": "Configurer une police personnalisée",
+      "error_q1": "Impossible d'accéder à Internet",
+      "error_a1": "1. Assurez-vous qu'Atmosphère et le firmware de la console sont à jour.\n2. Vérifiez que la date et l'heure du système sont correctes.\n3. Rétablissez les paramètres réseau par défaut, notamment l'adresse IP et le DNS.\n4. En cas d'utilisation en Chine, vérifiez les éventuelles restrictions réseau.",
+      "error_q2": "Le logiciel se ferme de manière aléatoire avec une erreur",
+      "error_a2": "1. Utilisez une carte mémoire formatée en FAT32.\n2. Assurez-vous que le système d'exploitation et le firmware sont à jour.\n3. Attendez que les développeurs corrigent le problème.",
+      "font_q1": "Comment configurer des polices ou des icônes de touches personnalisées.",
+      "font_a1": "1. Téléchargez la police ou la police d'icônes souhaitée.\n2. Renommez le fichier de police en \"font.ttf\" et celui de la police d'icônes en \"icon.ttf\".\n3. Placez les fichiers dans le répertoire de configuration de l'application.\n4. Redémarrez l'application.",
+      "font_q2": "Questions fréquentes",
+      "font_a2": "1. Switchfin affiche les polices personnalisées en priorité et utilise les polices intégrées en leur absence.\n2. Le menu \"Paramètres - Tutoriel\" permet d'ouvrir rapidement le répertoire de configuration.\n3. Sous Linux, Switchfin utilise xdg-open pour ouvrir ce répertoire. Si cela ne fonctionne pas, vous pouvez installer cet outil.",
+      "font_q3": "Les sous-titres ne peuvent être affichés correctement.",
+      "font_a3": "Placez un fichier TTF dans {}/subfont.ttf"
+    },
+    "others": {
+      "header": "Autres",
+      "fullscreen": "Affichage en plein écran",
+      "always_on_top": "Mettre la fenêtre en avant",
+      "single": "Mode à instance unique",
+      "overclock": "Overclocking du processeur",
+      "debug": "Fenêtre de débogage",
+      "sync": "Enregistrer les paramètres de tri",
+      "theme": {
+        "header": "Coloris du thème (nécessite un redémarrage)",
+        "1": "Suivant le système",
+        "2": "Mode clair",
+        "3": "Mode sombre"
+      },
+      "language": {
+        "header": "Langue (nécessite un redémarrage)",
+        "auto": "Suivre le système"
+      },
+      "keymap": {
+        "header": "Icônes des touches",
+        "xbox": "Xbox",
+        "ps": "PlayStation",
+        "keyboard": "Clavier"
+      },
+      "config_dir": "Répertoire de configuration",
+      "logout": "Se déconnecter du compte actuel (l'application va se fermer)",
+      "up2date": "L'application est déjà à jour",
+      "upgrade": "Nouvelle version {} trouvée, souhaitez-vous mettre à jour ?",
+      "updating": "Mise à jour en cours, souhaitez-vous annuler la mise à jour ?",
+      "release": "Vérifier les mises à jour"
+    }
+  },
+  "hints": {
+    "hint1": "Sélectionnez un jeu depuis l'écran d'accueil.",
+    "hint2": "Maintenez la touche  enfoncée et appuyez sur  pour ouvrir le hbmenu.",
+    "hint3": "Dans le hbmenu, sélectionnez Switchfin.",
+    "hint4": "Facultatif : utilisez le forwarder NSP fourni par Switchfin.",
+    "hint_nsp": "Appuyez sur  pour installer le forwarder NSP.",
+    "hint_confirm": "L'installation du forwarder NSP peut entraîner le bannissement de la console. Veuillez confirmer à nouveau.",
+    "hint_right": "Les images proviennent d'Internet ; les droits d'auteur appartiennent à Nintendo Co., Ltd."
+  }
+}

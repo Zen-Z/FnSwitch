@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/mobius3/tweeny
+	branch = v4.1.0
+	commit = 68a7f44ae7a0d8404e37b976a3b90b87253d8d69
+	parent = 335c786d6bcb02fc3d473d4ec651202b14584350
+	method = merge
+	cmdver = 0.4.9

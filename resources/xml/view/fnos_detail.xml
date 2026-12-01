@@ -1,0 +1,243 @@
+<brls:Box
+    width="auto"
+    height="auto">
+
+    <brls:ScrollingFrame
+        grow="1.0"
+        scrollingBehavior="centered">
+
+        <brls:Box
+            axis="column"
+            paddingBottom="@style/main/content_padding_top_bottom">
+
+            <!-- Banner Backdrop -->
+            <brls:Box
+                id="detail/banner"
+                width="100%"
+                height="320">
+                <brls:Image
+                    id="detail/image/backdrop"
+                    width="100%"
+                    height="100%"
+                    scalingType="fill"
+                    cornerRadius="4"
+                    backgroundColor="@theme/color/grey_1" />
+                <brls:Image
+                    id="detail/banner/fade"
+                    positionType="absolute"
+                    positionBottom="0"
+                    positionLeft="0"
+                    width="100%"
+                    height="260"
+                    scalingType="stretch"
+                    image="@res/img/fade-bottom-dark.png" />
+            </brls:Box>
+
+            <!-- Main Content Row -->
+            <brls:Box
+                id="detail/content/row"
+                marginTop="-150"
+                paddingLeft="@style/main/content_padding_sides"
+                paddingRight="@style/main/content_padding_sides">
+
+                <!-- Poster Box -->
+                <brls:Box
+                    width="@style/app/detail/poster/width"
+                    axis="column"
+                    marginTop="64"
+                    marginRight="34">
+                    <brls:Image
+                        id="detail/image/poster"
+                        width="@style/app/detail/poster/width"
+                        height="@style/app/detail/poster/height"
+                        scalingType="fill"
+                        cornerRadius="4"
+                        backgroundColor="@theme/color/grey_1" />
+                </brls:Box>
+
+                <!-- Info Column -->
+                <brls:Box
+                    id="detail/content/info"
+                    axis="column"
+                    grow="1.0">
+
+                    <!-- Title -->
+                    <brls:Label
+                        id="detail/label/title"
+                        fontSize="32"
+                        textColor="@theme/color/white"
+                        marginBottom="6" />
+
+                    <!-- Original Title -->
+                    <brls:Label
+                        id="detail/label/original_title"
+                        fontSize="14"
+                        textColor="@theme/font/grey"
+                        visibility="gone"
+                        marginBottom="12" />
+
+                    <!-- Badges Row -->
+                    <brls:Box
+                        id="detail/pills"
+                        axis="row"
+                        alignItems="center"
+                        marginBottom="16">
+
+                        <brls:Box
+                            id="detail/pill/year"
+                            cornerRadius="14"
+                            height="28"
+                            alignItems="center"
+                            paddingLeft="12"
+                            paddingRight="12"
+                            marginRight="8"
+                            visibility="gone"
+                            backgroundColor="@theme/color/pill">
+                            <brls:Label
+                                id="detail/label/year"
+                                singleLine="true"
+                                fontSize="14" />
+                        </brls:Box>
+
+                        <brls:Box
+                            id="detail/pill/duration"
+                            cornerRadius="14"
+                            height="28"
+                            alignItems="center"
+                            paddingLeft="12"
+                            paddingRight="12"
+                            marginRight="8"
+                            visibility="gone"
+                            backgroundColor="@theme/color/pill">
+                            <brls:Label
+                                id="detail/label/duration"
+                                singleLine="true"
+                                fontSize="14" />
+                        </brls:Box>
+
+                        <brls:Box
+                            id="detail/pill/rating"
+                            cornerRadius="14"
+                            height="28"
+                            alignItems="center"
+                            paddingLeft="12"
+                            paddingRight="12"
+                            visibility="gone"
+                            backgroundColor="@theme/color/pill">
+                            <SVGImage
+                                width="14"
+                                height="14"
+                                marginRight="5"
+                                svg="@res/icon/ico-star.svg" />
+                            <brls:Label
+                                id="detail/label/rating"
+                                singleLine="true"
+                                fontSize="14" />
+                        </brls:Box>
+                    </brls:Box>
+
+                    <!-- Genres -->
+                    <brls:Label
+                        id="detail/label/genres"
+                        fontSize="14"
+                        textColor="@theme/font/grey"
+                        visibility="gone"
+                        marginBottom="8" />
+
+                    <!-- Stream Info -->
+                    <brls:Label
+                        id="detail/label/stream_info"
+                        fontSize="13"
+                        textColor="@theme/font/grey"
+                        visibility="gone"
+                        marginBottom="16" />
+
+                    <!-- Action Buttons -->
+                    <brls:Box
+                        id="detail/buttons"
+                        axis="row"
+                        marginBottom="18">
+
+                        <IconButton
+                            id="detail/btn/play"
+                            icon="@res/icon/ico-play-dark.svg"
+                            text="立即播放"
+                            buttonStyle="primary" />
+
+                        <IconButton
+                            id="detail/btn/favorite"
+                            icon="@res/icon/ico-heart-gray.svg"
+                            text="添加收藏"
+                            buttonStyle="bordered"
+                            marginLeft="12" />
+
+                        <IconButton
+                            id="detail/btn/watched"
+                            icon="@res/icon/ico-circle.svg"
+                            text="标为已看"
+                            buttonStyle="bordered"
+                            marginLeft="12" />
+
+                        <IconButton
+                            id="detail/btn/season"
+                            icon="@res/icon/ico-series.svg"
+                            text="选择季度"
+                            buttonStyle="bordered"
+                            visibility="gone"
+                            marginLeft="12" />
+                    </brls:Box>
+
+                    <!-- Overview / Summary -->
+                    <TextBox
+                        id="detail/label/overview"
+                        fontSize="15"
+                        textColor="@theme/font/grey" />
+
+                </brls:Box>
+            </brls:Box>
+
+            <!-- Episodes Section (TV Series) -->
+            <brls:Header
+                id="detail/header/episodes"
+                marginTop="28"
+                marginBottom="6"
+                marginLeft="@style/main/content_padding_sides"
+                marginRight="@style/main/content_padding_sides"
+                title="选集"
+                visibility="gone" />
+
+            <HRecyclerFrame
+                id="detail/recycler/episodes"
+                height="190"
+                itemWidth="220"
+                itemSpace="18"
+                marginBottom="28"
+                visibility="gone"
+                paddingLeft="@style/main/content_padding_sides"
+                paddingRight="@style/main/content_padding_sides" />
+
+            <!-- Actors Section -->
+            <brls:Header
+                id="detail/header/actors"
+                marginTop="10"
+                marginBottom="6"
+                marginLeft="@style/main/content_padding_sides"
+                marginRight="@style/main/content_padding_sides"
+                title="演职人员"
+                visibility="gone" />
+
+            <HRecyclerFrame
+                id="detail/recycler/actors"
+                height="240"
+                itemWidth="140"
+                itemSpace="18"
+                marginBottom="28"
+                visibility="gone"
+                paddingLeft="@style/main/content_padding_sides"
+                paddingRight="@style/main/content_padding_sides" />
+
+        </brls:Box>
+
+    </brls:ScrollingFrame>
+
+</brls:Box>

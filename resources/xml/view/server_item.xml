@@ -1,0 +1,58 @@
+<brls:Box
+    width="100%"
+    height="auto"
+    axis="row"
+    alignItems="center"
+    focusable="true"
+    backgroundColor="@theme/color/surface"
+    borderColor="@theme/color/line"
+    borderThickness="2"
+    cornerRadius="16"
+    paddingTop="14"
+    paddingBottom="14"
+    paddingLeft="16"
+    paddingRight="16"
+    marginBottom="12">
+
+    <brls:Box
+        width="56"
+        height="56"
+        cornerRadius="14"
+        backgroundColor="@theme/color/grey_1"
+        alignItems="center"
+        justifyContent="center"
+        marginRight="16">
+
+        <brls:Image
+            id="server/icon"
+            image="@res/img/fnos-server.png"
+            width="36"
+            height="36"
+            scalingType="fit" />
+    </brls:Box>
+
+    <brls:Box
+        axis="column"
+        grow="1">
+
+        <brls:Label
+            id="server/name"
+            fontSize="20"
+            singleLine="true" />
+
+        <brls:Label
+            id="server/url"
+            marginTop="4"
+            fontSize="14"
+            textColor="@theme/font/grey"
+            singleLine="true" />
+    </brls:Box>
+
+    <brls:Label
+        id="server/badge"
+        marginLeft="12"
+        fontSize="14"
+        textColor="@theme/color/app"
+        text="当前服务器"
+        visibility="invisible" />
+</brls:Box>

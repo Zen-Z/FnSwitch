@@ -1,0 +1,129 @@
+<brls:AppletFrame
+    id="server/frame"
+    iconInterpolation="linear"
+    headerHidden="true"
+    footerHidden="false">
+
+    <brls:Box
+        axis="column"
+        width="100%"
+        height="100%">
+
+        <AutoTabFrame
+            id="server/tabFrame"
+            grow="1"
+            tabBackgroundColor="@theme/color/grey_1"
+            tabItemActiveTextColor="@theme/color/app"
+            defaultTab="0"
+            sidebarPosition="left">
+
+            <Tab label=""
+                fontSize="18"
+                icon="@res/icon/ico-home.svg"
+                iconActivate="@res/icon/ico-home-activate.svg">
+
+                <brls:Box
+                    axis="column"
+                    width="auto"
+                    height="auto"
+                    alignItems="center"
+                    id="server/detail"
+                    paddingLeft="@style/main/content_padding_sides"
+                    paddingRight="@style/main/content_padding_sides"
+                    paddingTop="@style/main/content_padding_top_bottom"
+                    paddingBottom="@style/main/content_padding_top_bottom">
+
+                    <!-- FNTV 居中主容器（约 76% 宽，视觉聚焦且绝不溢出） -->
+                    <brls:Box
+                        axis="column"
+                        width="76%"
+                        height="100%">
+
+                        <!-- 顶栏：品牌 + 当前服务器信息（纯展示，无角落按钮） -->
+                        <brls:Box
+                            width="100%"
+                            height="auto"
+                            axis="row"
+                            alignItems="center"
+                            justifyContent="spaceBetween">
+
+                            <brls:Box
+                                width="auto"
+                                height="auto"
+                                axis="row"
+                                alignItems="center">
+
+                                <brls:Box
+                                    width="8"
+                                    height="30"
+                                    cornerRadius="4"
+                                    backgroundColor="@theme/color/app"
+                                    marginRight="12" />
+
+                                <brls:Box
+                                    width="auto"
+                                    height="auto"
+                                    axis="column">
+
+                                    <brls:Label
+                                        id="server/title"
+                                        fontSize="24"
+                                        text="@i18n/main/setting/server/header" />
+
+                                    <brls:Label
+                                        id="server/subtitle"
+                                        fontSize="14"
+                                        textColor="@theme/font/grey"
+                                        text="" />
+                                </brls:Box>
+                            </brls:Box>
+
+                            <brls:Label
+                                fontSize="14"
+                                textColor="@theme/font/grey"
+                                text="Y 添加服务器   X 删除" />
+                        </brls:Box>
+
+                        <brls:Rectangle
+                            width="100%"
+                            height="1"
+                            color="#26FFFFFF"
+                            marginTop="14"
+                            marginBottom="14" />
+
+                        <!-- 服务器卡片（选中按 A 直接进入登录界面） -->
+                        <brls:Label
+                            marginBottom="10"
+                            fontSize="19"
+                            text="我的服务器（按 A 进入登录）" />
+
+                        <brls:ScrollingFrame grow="1">
+                            <brls:Box
+                                axis="column"
+                                width="100%"
+                                id="server/sidebar"
+                                paddingRight="12" />
+                        </brls:ScrollingFrame>
+                    </brls:Box>
+                </brls:Box>
+            </Tab>
+
+            <Tab label=""
+                fontSize="18"
+                id="tab/remote"
+                icon="@res/icon/ico-cloud.svg"
+                iconActivate="@res/icon/ico-cloud-activate.svg">
+                <RemoteTab />
+            </Tab>
+
+            <Tab label=""
+                fontSize="18"
+                icon="@res/icon/ico-setting.svg"
+                iconActivate="@res/icon/ico-setting-activate.svg">
+                <SettingTab
+                    hideStatus="true" />
+            </Tab>
+
+        </AutoTabFrame>
+    </brls:Box>
+</brls:AppletFrame>

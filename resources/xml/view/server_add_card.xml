@@ -1,0 +1,36 @@
+<brls:Box
+    width="100%"
+    height="auto"
+    axis="row"
+    alignItems="center"
+    focusable="true"
+    backgroundColor="@theme/color/surface"
+    borderColor="@theme/color/line"
+    borderThickness="2"
+    cornerRadius="16"
+    paddingTop="14"
+    paddingBottom="14"
+    paddingLeft="16"
+    paddingRight="16"
+    marginBottom="12">
+
+    <brls:Box
+        width="56"
+        height="56"
+        cornerRadius="28"
+        backgroundColor="@theme/color/grey_1"
+        alignItems="center"
+        justifyContent="center"
+        marginRight="16">
+
+        <brls:Label
+            text="+"
+            fontSize="30"
+            textColor="@theme/color/app" />
+    </brls:Box>
+
+    <brls:Label
+        text="添加服务器"
+        fontSize="20"
+        grow="1" />
+</brls:Box>

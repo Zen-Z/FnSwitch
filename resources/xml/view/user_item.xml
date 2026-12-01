@@ -1,0 +1,33 @@
+<brls:Box
+    width="100%"
+    height="auto"
+    axis="column"
+    alignItems="center"
+    focusable="true"
+    backgroundColor="@theme/color/surface"
+    borderColor="@theme/color/line"
+    borderThickness="2"
+    cornerRadius="16"
+    padding="14">
+
+    <brls:Image
+        id="user/avatar"
+        image="@res/img/account.png"
+        width="56"
+        height="56"
+        scalingType="fit"
+        cornerRadius="28" />
+
+    <brls:Label
+        id="user/name"
+        marginTop="10"
+        fontSize="18"
+        singleLine="true" />
+
+    <brls:Label
+        id="user/type"
+        marginTop="4"
+        fontSize="13"
+        textColor="@theme/font/grey"
+        text="点击登录" />
+</brls:Box>

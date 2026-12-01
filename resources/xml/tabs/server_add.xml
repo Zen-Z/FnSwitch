@@ -1,0 +1,76 @@
+﻿<brls:Box
+    width="auto"
+    height="auto"
+    alignItems="center"
+    justifyContent="center">
+
+    <brls:Box
+        width="65%"
+        height="auto"
+        axis="column"
+        alignItems="stretch"
+        paddingTop="30px"
+        paddingBottom="30px"
+        paddingLeft="60px"
+        paddingRight="60px">
+
+        <brls:Header
+            width="auto"
+            height="auto"
+            title="添加飞牛私有云服务器"
+            marginBottom="15px" />
+
+        <brls:Box
+            width="100%"
+            height="auto"
+            axis="column"
+            marginBottom="20px">
+
+            <brls:InputCell
+                id="server/url" />
+
+            <brls:InputCell
+                id="server/port" />
+
+            <brls:BooleanCell
+                id="server/https" />
+
+            <brls:DetailCell
+                title="@i18n/main/setting/server/connect"
+                id="server/connect" />
+
+        </brls:Box>
+
+        <brls:Box
+            axis="column"
+            padding="16"
+            cornerRadius="8"
+            backgroundColor="@theme/color/grey_1">
+
+            <brls:Label
+                fontSize="14"
+                textColor="@theme/color/white"
+                marginBottom="6"
+                text="连接说明：" />
+
+            <brls:Label
+                fontSize="13"
+                textColor="@theme/font/grey"
+                marginBottom="4"
+                text="• FN ID 连接：直接输入飞牛 FN ID，系统将通过飞牛云自动探测局域网直连与远程隧道" />
+
+            <brls:Label
+                fontSize="13"
+                textColor="@theme/font/grey"
+                marginBottom="4"
+                text="• 局域网访问：输入 NAS IP 地址（例如 192.168.1.100，默认端口 5666）" />
+
+            <brls:Label
+                fontSize="13"
+                textColor="@theme/font/grey"
+                text="• 自定义域名：输入已配置的 DDNS 域名与端口" />
+
+        </brls:Box>
+
+    </brls:Box>
+</brls:Box>

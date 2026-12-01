@@ -1,0 +1,632 @@
+diff --git a/Makefile b/Makefile
+index 811ade9..b9893bc 100644
+--- a/Makefile
++++ b/Makefile
+@@ -489,11 +489,17 @@ install-headers:
+ install-libs: libs install-headers
+ 	install -d $(DESTDIR)$(libdir)
+ ifeq ($(shared),yes)
++  ifeq ($(OS),MINGW)
++	install -d $(DESTDIR)$(bindir)
++	install -m 755 $(OUT)/libmupdf.$(SO)$(SO_VERSION) $(DESTDIR)$(bindir)/libmupdf.$(SO)$(SO_VERSION)
++	install -m 644 $(OUT)/libmupdf.dll.a $(DESTDIR)$(libdir)/libmupdf.dll.a
++  else
+ 	install -m $(SO_INSTALL_MODE) $(OUT)/libmupdf.$(SO)$(SO_VERSION) $(DESTDIR)$(libdir)/libmupdf.$(SO)$(SO_VERSION)
+   ifneq ($(OS),OpenBSD)
+ 	ln -sf libmupdf.$(SO)$(SO_VERSION) $(DESTDIR)$(libdir)/libmupdf.$(SO)$(SO_VERSION_MAJOR)
+ 	ln -sf libmupdf.$(SO)$(SO_VERSION) $(DESTDIR)$(libdir)/libmupdf.$(SO)
+   endif
++  endif
+ else
+ 	install -m 644 $(MUPDF_LIB) $(DESTDIR)$(libdir)
+ 	install -m 644 $(THIRD_LIB) $(DESTDIR)$(libdir)
+diff --git a/Makerules b/Makerules
+index 090697d..6aa2cba 100644
+--- a/Makerules
++++ b/Makerules
+@@ -113,7 +113,11 @@ ifeq ($(OS),Darwin)
+   SO := dylib
+ else
+   LDREMOVEUNREACH := -Wl,--gc-sections
+-  SO := so
++  ifeq ($(OS),MINGW)
++    SO := dll
++  else
++    SO := so
++  endif
+ endif
+ 
+ SANITIZE_FLAGS += -fsanitize=undefined
+@@ -127,6 +131,10 @@ ifeq ($(shared),yes)
+   LIB_CFLAGS = -fPIC
+   ifeq ($(OS),Darwin)
+     LIB_LDFLAGS = -dynamiclib
++  else ifeq ($(OS),MINGW)
++    LIB_CFLAGS += -DFZ_DLL
++    LIB_LDFLAGS = -shared -static-libgcc -static -Wl,--out-implib,$(OUT)/libmupdf.dll.a
++    USE_SONAME := no
+   else ifeq ($(OS),wasm)
+     LIB_LDFLAGS = -shared -sSIDE_MODULE
+     EXE_LDFLAGS = -sMAIN_MODULE
+diff --git a/include/mupdf/fitz/buffer.h b/include/mupdf/fitz/buffer.h
+index 5490657..90f1b01 100644
+--- a/include/mupdf/fitz/buffer.h
++++ b/include/mupdf/fitz/buffer.h
+@@ -60,7 +60,7 @@ fz_buffer *fz_keep_buffer(fz_context *ctx, fz_buffer *buf);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_drop_buffer(fz_context *ctx, fz_buffer *buf);
++FZ_FUNCTION void fz_drop_buffer(fz_context *ctx, fz_buffer *buf);
+ 
+ /**
+ 	Retrieve internal memory of buffer.
+@@ -92,17 +92,17 @@ fz_buffer *fz_new_buffer(fz_context *ctx, size_t capacity);
+ 	Returns pointer to new buffer. Throws exception on allocation
+ 	failure.
+ */
+-fz_buffer *fz_new_buffer_from_data(fz_context *ctx, unsigned char *data, size_t size);
++FZ_FUNCTION fz_buffer *fz_new_buffer_from_data(fz_context *ctx, unsigned char *data, size_t size);
+ 
+ /**
+ 	Like fz_new_buffer, but does not take ownership.
+ */
+-fz_buffer *fz_new_buffer_from_shared_data(fz_context *ctx, const unsigned char *data, size_t size);
++FZ_FUNCTION fz_buffer *fz_new_buffer_from_shared_data(fz_context *ctx, const unsigned char *data, size_t size);
+ 
+ /**
+ 	Create a new buffer containing a copy of the passed data.
+ */
+-fz_buffer *fz_new_buffer_from_copied_data(fz_context *ctx, const unsigned char *data, size_t size);
++FZ_FUNCTION fz_buffer *fz_new_buffer_from_copied_data(fz_context *ctx, const unsigned char *data, size_t size);
+ 
+ /**
+ 	Create a new buffer with printf formatted data.
+diff --git a/include/mupdf/fitz/color.h b/include/mupdf/fitz/color.h
+index 93201b9..fb779ca 100644
+--- a/include/mupdf/fitz/color.h
++++ b/include/mupdf/fitz/color.h
+@@ -293,11 +293,11 @@ fz_colorspace *fz_base_colorspace(fz_context *ctx, fz_colorspace *cs);
+ 	These return borrowed references that should not be dropped,
+ 	unless they are kept first.
+ */
+-fz_colorspace *fz_device_gray(fz_context *ctx);
+-fz_colorspace *fz_device_rgb(fz_context *ctx);
+-fz_colorspace *fz_device_bgr(fz_context *ctx);
+-fz_colorspace *fz_device_cmyk(fz_context *ctx);
+-fz_colorspace *fz_device_lab(fz_context *ctx);
++FZ_FUNCTION fz_colorspace *fz_device_gray(fz_context *ctx);
++FZ_FUNCTION fz_colorspace *fz_device_rgb(fz_context *ctx);
++FZ_FUNCTION fz_colorspace *fz_device_bgr(fz_context *ctx);
++FZ_FUNCTION fz_colorspace *fz_device_cmyk(fz_context *ctx);
++FZ_FUNCTION fz_colorspace *fz_device_lab(fz_context *ctx);
+ 
+ /**
+ 	Assign a name for a given colorant in a colorspace.
+diff --git a/include/mupdf/fitz/context.h b/include/mupdf/fitz/context.h
+index e2553b7..7dd9f79 100644
+--- a/include/mupdf/fitz/context.h
++++ b/include/mupdf/fitz/context.h
+@@ -103,9 +103,9 @@ typedef struct
+ 
+ 	This assumes an enclosing fz_try() block within the callstack.
+ */
+-FZ_NORETURN void fz_vthrow(fz_context *ctx, int errcode, const char *, va_list ap);
+-FZ_NORETURN void fz_throw(fz_context *ctx, int errcode, const char *, ...) FZ_PRINTFLIKE(3,4);
+-FZ_NORETURN void fz_rethrow(fz_context *ctx);
++FZ_NORETURN FZ_FUNCTION void fz_vthrow(fz_context *ctx, int errcode, const char *, va_list ap);
++FZ_NORETURN FZ_FUNCTION void fz_throw(fz_context *ctx, int errcode, const char *, ...) FZ_PRINTFLIKE(3,4);
++FZ_NORETURN FZ_FUNCTION void fz_rethrow(fz_context *ctx);
+ 
+ /**
+ 	Called within a catch block this modifies the current
+@@ -113,7 +113,7 @@ FZ_NORETURN void fz_rethrow(fz_context *ctx);
+ 	modified to 'tocode'. Typically used for 'downgrading'
+ 	exception severity.
+ */
+-void fz_morph_error(fz_context *ctx, int fromcode, int tocode);
++FZ_FUNCTION void fz_morph_error(fz_context *ctx, int fromcode, int tocode);
+ 
+ /**
+ 	Log a warning.
+@@ -121,8 +121,8 @@ void fz_morph_error(fz_context *ctx, int fromcode, int tocode);
+ 	This goes to the registered warning stream (stderr by
+ 	default).
+ */
+-void fz_vwarn(fz_context *ctx, const char *fmt, va_list ap);
+-void fz_warn(fz_context *ctx, const char *fmt, ...) FZ_PRINTFLIKE(2,3);
++FZ_FUNCTION void fz_vwarn(fz_context *ctx, const char *fmt, va_list ap);
++FZ_FUNCTION void fz_warn(fz_context *ctx, const char *fmt, ...) FZ_PRINTFLIKE(2,3);
+ 
+ /**
+ 	Within an fz_catch() block, retrieve the formatted message
+@@ -130,7 +130,7 @@ void fz_warn(fz_context *ctx, const char *fmt, ...) FZ_PRINTFLIKE(2,3);
+ 
+ 	This assumes no intervening use of fz_try/fz_catch.
+ */
+-const char *fz_caught_message(fz_context *ctx);
++FZ_FUNCTION const char *fz_caught_message(fz_context *ctx);
+ 
+ /**
+ 	Within an fz_catch() block, retrieve the error code for
+@@ -138,7 +138,7 @@ const char *fz_caught_message(fz_context *ctx);
+ 
+ 	This assumes no intervening use of fz_try/fz_catch.
+ */
+-int fz_caught(fz_context *ctx);
++FZ_FUNCTION int fz_caught(fz_context *ctx);
+ 
+ /*
+ 	Within an fz_catch() block, retrieve the errno code for
+@@ -146,7 +146,7 @@ int fz_caught(fz_context *ctx);
+ 
+ 	Is undefined for non-SYSTEM errors.
+ */
+-int fz_caught_errno(fz_context *ctx);
++FZ_FUNCTION int fz_caught_errno(fz_context *ctx);
+ 
+ /**
+ 	Within an fz_catch() block, rethrow the current exception
+@@ -154,21 +154,21 @@ int fz_caught_errno(fz_context *ctx);
+ 
+ 	This assumes no intervening use of fz_try/fz_catch.
+ */
+-void fz_rethrow_if(fz_context *ctx, int errcode);
+-void fz_rethrow_unless(fz_context *ctx, int errcode);
++FZ_FUNCTION void fz_rethrow_if(fz_context *ctx, int errcode);
++FZ_FUNCTION void fz_rethrow_unless(fz_context *ctx, int errcode);
+ 
+ /**
+ 	Format an error message, and log it to the registered
+ 	error stream (stderr by default).
+ */
+-void fz_log_error_printf(fz_context *ctx, const char *fmt, ...) FZ_PRINTFLIKE(2,3);
+-void fz_vlog_error_printf(fz_context *ctx, const char *fmt, va_list ap);
++FZ_FUNCTION void fz_log_error_printf(fz_context *ctx, const char *fmt, ...) FZ_PRINTFLIKE(2,3);
++FZ_FUNCTION void fz_vlog_error_printf(fz_context *ctx, const char *fmt, va_list ap);
+ 
+ /**
+ 	Log a (preformatted) string to the registered
+ 	error stream (stderr by default).
+ */
+-void fz_log_error(fz_context *ctx, const char *str);
++FZ_FUNCTION void fz_log_error(fz_context *ctx, const char *str);
+ 
+ /**
+ 	Now, a debugging feature. If FZ_VERBOSE_EXCEPTIONS is 1 then
+@@ -203,13 +203,13 @@ int fz_do_catchFL(fz_context *ctx, const char *file, int line);
+ #endif
+ 
+ /* Report an error to the registered error callback. */
+-void fz_report_error(fz_context *ctx);
++FZ_FUNCTION void fz_report_error(fz_context *ctx);
+ 
+ /*
+  * Swallow an error and ignore it completely.
+  * This should only be called to signal that you've handled a TRYLATER or ABORT error,
+  */
+-void fz_ignore_error(fz_context *ctx);
++FZ_FUNCTION void fz_ignore_error(fz_context *ctx);
+ 
+ /* Convert an error into another runtime exception.
+  * For use when converting an exception from Fitz to a language binding exception.
+@@ -360,7 +360,7 @@ enum {
+ 
+ 	May return NULL.
+ */
+-fz_context *fz_clone_context(fz_context *ctx);
++FZ_FUNCTION fz_context *fz_clone_context(fz_context *ctx);
+ 
+ /**
+ 	Free a context and its global state.
+@@ -372,7 +372,7 @@ fz_context *fz_clone_context(fz_context *ctx);
+ 	Must not be called for a context that is being used in an active
+ 	fz_try(), fz_always() or fz_catch() block.
+ */
+-void fz_drop_context(fz_context *ctx);
++FZ_FUNCTION void fz_drop_context(fz_context *ctx);
+ 
+ /**
+ 	Set the user field in the context.
+@@ -703,7 +703,7 @@ void *fz_realloc_array_imp(fz_context *ctx, void *p, size_t nmemb, size_t size);
+ 
+ 	Throws exception in the event of failure to allocate.
+ */
+-void *fz_malloc(fz_context *ctx, size_t size);
++FZ_FUNCTION void *fz_malloc(fz_context *ctx, size_t size);
+ 
+ /**
+ 	Allocate array of memory of count entries of size bytes.
+@@ -711,7 +711,7 @@ void *fz_malloc(fz_context *ctx, size_t size);
+ 
+ 	Throws exception in the event of failure to allocate.
+ */
+-void *fz_calloc(fz_context *ctx, size_t count, size_t size);
++FZ_FUNCTION void *fz_calloc(fz_context *ctx, size_t count, size_t size);
+ 
+ /**
+ 	Reallocates a block of memory to given size. Existing contents
+@@ -724,7 +724,7 @@ void *fz_calloc(fz_context *ctx, size_t count, size_t size);
+ 
+ 	Throws exception in the event of failure to allocate.
+ */
+-void *fz_realloc(fz_context *ctx, void *p, size_t size);
++FZ_FUNCTION void *fz_realloc(fz_context *ctx, void *p, size_t size);
+ 
+ /**
+ 	Free a previously allocated block of memory.
+@@ -733,7 +733,7 @@ void *fz_realloc(fz_context *ctx, void *p, size_t size);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_free(fz_context *ctx, void *p);
++FZ_FUNCTION void fz_free(fz_context *ctx, void *p);
+ 
+ /**
+ 	Flexible array member allocation helpers.
+@@ -819,11 +819,11 @@ void fz_drop_string(fz_context *ctx, fz_string *str);
+ 
+ /* Implementations exposed for speed, but considered private. */
+ 
+-void fz_var_imp(void *);
+-fz_jmp_buf *fz_push_try(fz_context *ctx);
+-int fz_do_try(fz_context *ctx);
+-int fz_do_always(fz_context *ctx);
+-int (fz_do_catch)(fz_context *ctx);
++FZ_FUNCTION void fz_var_imp(void *);
++FZ_FUNCTION fz_jmp_buf *fz_push_try(fz_context *ctx);
++FZ_FUNCTION int fz_do_try(fz_context *ctx);
++FZ_FUNCTION int fz_do_always(fz_context *ctx);
++FZ_FUNCTION int (fz_do_catch)(fz_context *ctx);
+ 
+ #ifndef FZ_JMPBUF_ALIGN
+ #define FZ_JMPBUF_ALIGN 32
+@@ -928,7 +928,7 @@ struct fz_context
+ 	fz_glyph_cache *glyph_cache;
+ };
+ 
+-fz_context *fz_new_context_imp(const fz_alloc_context *alloc, const fz_locks_context *locks, size_t max_store, const char *version);
++FZ_FUNCTION fz_context *fz_new_context_imp(const fz_alloc_context *alloc, const fz_locks_context *locks, size_t max_store, const char *version);
+ 
+ /**
+ 	Lock one of the user supplied mutexes.
+diff --git a/include/mupdf/fitz/document.h b/include/mupdf/fitz/document.h
+index f077b6f..0773722 100644
+--- a/include/mupdf/fitz/document.h
++++ b/include/mupdf/fitz/document.h
+@@ -442,7 +442,7 @@ void fz_register_document_handler(fz_context *ctx, const fz_document_handler *ha
+ 	Register handlers for all the standard document types supported in
+ 	this build.
+ */
+-void fz_register_document_handlers(fz_context *ctx);
++FZ_FUNCTION void fz_register_document_handlers(fz_context *ctx);
+ 
+ /**
+ 	Given a magic find a document handler that can handle a
+@@ -499,7 +499,7 @@ const fz_document_handler *fz_recognize_document_stream_and_dir_content(fz_conte
+ 
+ 	filename: a path to a file as it would be given to open(2).
+ */
+-fz_document *fz_open_document(fz_context *ctx, const char *filename);
++FZ_FUNCTION fz_document *fz_open_document(fz_context *ctx, const char *filename);
+ 
+ /**
+ 	Open a document file and read its basic structure so pages and
+@@ -525,7 +525,7 @@ fz_document *fz_open_accelerated_document(fz_context *ctx, const char *filename,
+ 	NOTE: The caller retains ownership of 'stream' - the document will take its
+ 	own reference if required.
+ */
+-fz_document *fz_open_document_with_stream(fz_context *ctx, const char *magic, fz_stream *stream);
++FZ_FUNCTION fz_document *fz_open_document_with_stream(fz_context *ctx, const char *magic, fz_stream *stream);
+ 
+ /**
+ 	Open a document using the specified stream object rather than
+@@ -615,7 +615,7 @@ void *fz_new_document_of_size(fz_context *ctx, int size);
+ 
+ 	Never throws exceptions.
+ */
+-fz_document *fz_keep_document(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION fz_document *fz_keep_document(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Decrement the document reference count. When the reference
+@@ -624,13 +624,13 @@ fz_document *fz_keep_document(fz_context *ctx, fz_document *doc);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_drop_document(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION void fz_drop_document(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Check if a document is encrypted with a
+ 	non-blank password.
+ */
+-int fz_needs_password(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION int fz_needs_password(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Test if the given password can decrypt the document.
+@@ -648,14 +648,14 @@ int fz_needs_password(fz_context *ctx, fz_document *doc);
+ 		Bit 1 => User password authenticated
+ 		Bit 2 => Owner password authenticated
+ */
+-int fz_authenticate_password(fz_context *ctx, fz_document *doc, const char *password);
++FZ_FUNCTION int fz_authenticate_password(fz_context *ctx, fz_document *doc, const char *password);
+ 
+ /**
+ 	Load the hierarchical document outline.
+ 
+ 	Should be freed by fz_drop_outline.
+ */
+-fz_outline *fz_load_outline(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION fz_outline *fz_load_outline(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Get an iterator for the document outline.
+@@ -704,7 +704,7 @@ fz_location fz_lookup_bookmark(fz_context *ctx, fz_document *doc, fz_bookmark ma
+ 
+ 	May return 0 for documents with no pages.
+ */
+-int fz_count_pages(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION int fz_count_pages(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Resolve an internal link to a page number, location, and possible viewing parameters.
+@@ -728,7 +728,7 @@ char *fz_format_link_uri(fz_context *ctx, fz_document *doc, fz_link_dest dest);
+ 
+ 	Returns (-1,-1) if the URI cannot be resolved.
+ */
+-fz_location fz_resolve_link(fz_context *ctx, fz_document *doc, const char *uri, float *xp, float *yp);
++FZ_FUNCTION fz_location fz_resolve_link(fz_context *ctx, fz_document *doc, const char *uri, float *xp, float *yp);
+ 
+ /**
+ 	Run the document structure through a device.
+@@ -786,20 +786,20 @@ fz_location fz_location_from_page_number(fz_context *ctx, fz_document *doc, int
+ 	chapters to be laid out in order to calculate the number of
+ 	pages within those chapters.
+ */
+-int fz_page_number_from_location(fz_context *ctx, fz_document *doc, fz_location loc);
++FZ_FUNCTION int fz_page_number_from_location(fz_context *ctx, fz_document *doc, fz_location loc);
+ 
+ /**
+ 	Load a given page number from a document. This may be much less
+ 	efficient than loading by location (chapter+page) for some
+ 	document types.
+ */
+-fz_page *fz_load_page(fz_context *ctx, fz_document *doc, int number);
++FZ_FUNCTION fz_page *fz_load_page(fz_context *ctx, fz_document *doc, int number);
+ 
+ /**
+ 	Return the number of chapters in the document.
+ 	At least 1.
+ */
+-int fz_count_chapters(fz_context *ctx, fz_document *doc);
++FZ_FUNCTION int fz_count_chapters(fz_context *ctx, fz_document *doc);
+ 
+ /**
+ 	Return the number of pages in a chapter.
+@@ -843,8 +843,8 @@ fz_page *fz_new_page_of_size(fz_context *ctx, int size, fz_document *doc);
+ /**
+ 	Determine the size of a page at 72 dpi.
+ */
+-fz_rect fz_bound_page(fz_context *ctx, fz_page *page);
+-fz_rect fz_bound_page_box(fz_context *ctx, fz_page *page, fz_box_type box);
++FZ_FUNCTION fz_rect fz_bound_page(fz_context *ctx, fz_page *page);
++FZ_FUNCTION fz_rect fz_bound_page_box(fz_context *ctx, fz_page *page, fz_box_type box);
+ 
+ /**
+ 	Run a page through a device.
+@@ -905,7 +905,7 @@ void fz_run_page_widgets(fz_context *ctx, fz_page *page, fz_device *dev, fz_matr
+ 
+ 	Never throws exceptions.
+ */
+-fz_page *fz_keep_page(fz_context *ctx, fz_page *page);
++FZ_FUNCTION fz_page *fz_keep_page(fz_context *ctx, fz_page *page);
+ 
+ /**
+ 	Decrements the reference count for the page. When the reference
+@@ -913,7 +913,7 @@ fz_page *fz_keep_page(fz_context *ctx, fz_page *page);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_drop_page(fz_context *ctx, fz_page *page);
++FZ_FUNCTION void fz_drop_page(fz_context *ctx, fz_page *page);
+ 
+ /**
+ 	Get the presentation details for a given page.
+diff --git a/include/mupdf/fitz/font.h b/include/mupdf/fitz/font.h
+index 5e52583..368e606 100644
+--- a/include/mupdf/fitz/font.h
++++ b/include/mupdf/fitz/font.h
+@@ -289,7 +289,7 @@ typedef fz_font *(fz_load_system_fallback_font_fn)(fz_context *ctx, int script,
+ 
+ 	Only one set of hooks can be in use at a time.
+ */
+-void fz_install_load_system_font_funcs(fz_context *ctx,
++FZ_FUNCTION void fz_install_load_system_font_funcs(fz_context *ctx,
+ 	fz_load_system_font_fn *f,
+ 	fz_load_system_cjk_font_fn *f_cjk,
+ 	fz_load_system_fallback_font_fn *f_fallback);
+@@ -430,7 +430,7 @@ const unsigned char *fz_lookup_noto_boxes_font(fz_context *ctx, int *len);
+ 		Noto(Sans|Serif)${STEM}-Regular.(otf|ttf)
+ */
+ const char *fz_lookup_noto_stem_from_script(fz_context *ctx, int script, int language);
+-const char *fz_lookup_script_name(fz_context *ctx, int script, int language);
++FZ_FUNCTION const char *fz_lookup_script_name(fz_context *ctx, int script, int language);
+ 
+ /**
+ 	Try to load a fallback font for the
+@@ -481,7 +481,7 @@ fz_font *fz_new_type3_font(fz_context *ctx, const char *name, fz_matrix matrix);
+ 
+ 	Returns new font handle, or throws exception on error.
+ */
+-fz_font *fz_new_font_from_memory(fz_context *ctx, const char *name, const unsigned char *data, int len, int index, int use_glyph_bbox);
++FZ_FUNCTION fz_font *fz_new_font_from_memory(fz_context *ctx, const char *name, const unsigned char *data, int len, int index, int use_glyph_bbox);
+ 
+ /**
+ 	Create a new font from a font file in a fz_buffer.
+@@ -498,7 +498,7 @@ fz_font *fz_new_font_from_memory(fz_context *ctx, const char *name, const unsign
+ 
+ 	Returns new font handle, or throws exception on error.
+ */
+-fz_font *fz_new_font_from_buffer(fz_context *ctx, const char *name, fz_buffer *buffer, int index, int use_glyph_bbox);
++FZ_FUNCTION fz_font *fz_new_font_from_buffer(fz_context *ctx, const char *name, fz_buffer *buffer, int index, int use_glyph_bbox);
+ 
+ /**
+ 	Create a new font from a font file.
+@@ -515,7 +515,7 @@ fz_font *fz_new_font_from_buffer(fz_context *ctx, const char *name, fz_buffer *b
+ 
+ 	Returns new font handle, or throws exception on error.
+ */
+-fz_font *fz_new_font_from_file(fz_context *ctx, const char *name, const char *path, int index, int use_glyph_bbox);
++FZ_FUNCTION fz_font *fz_new_font_from_file(fz_context *ctx, const char *name, const char *path, int index, int use_glyph_bbox);
+ 
+ /**
+ 	Create a new font from one of the built-in fonts.
+@@ -544,7 +544,7 @@ fz_font *fz_keep_font(fz_context *ctx, fz_font *font);
+ 
+ 	font: The font to drop a reference to.
+ */
+-void fz_drop_font(fz_context *ctx, fz_font *font);
++FZ_FUNCTION void fz_drop_font(fz_context *ctx, fz_font *font);
+ 
+ /**
+ 	Set the font bbox.
+diff --git a/include/mupdf/fitz/geometry.h b/include/mupdf/fitz/geometry.h
+index 8ea8b37..c40d115 100644
+--- a/include/mupdf/fitz/geometry.h
++++ b/include/mupdf/fitz/geometry.h
+@@ -425,7 +425,7 @@ fz_matrix fz_concat(fz_matrix left, fz_matrix right);
+ 
+ 	Returns m.
+ */
+-fz_matrix fz_scale(float sx, float sy);
++FZ_FUNCTION fz_matrix fz_scale(float sx, float sy);
+ 
+ /**
+ 	Scale a matrix by premultiplication.
+diff --git a/include/mupdf/fitz/outline.h b/include/mupdf/fitz/outline.h
+index 3ab76ad..b002288 100644
+--- a/include/mupdf/fitz/outline.h
++++ b/include/mupdf/fitz/outline.h
+@@ -176,7 +176,7 @@ fz_outline *fz_keep_outline(fz_context *ctx, fz_outline *outline);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_drop_outline(fz_context *ctx, fz_outline *outline);
++FZ_FUNCTION void fz_drop_outline(fz_context *ctx, fz_outline *outline);
+ 
+ /**
+ 	Routine to implement the old Structure based API from an iterator.
+diff --git a/include/mupdf/fitz/pixmap.h b/include/mupdf/fitz/pixmap.h
+index 02b5bbb..668afa7 100644
+--- a/include/mupdf/fitz/pixmap.h
++++ b/include/mupdf/fitz/pixmap.h
+@@ -188,7 +188,7 @@ fz_pixmap *fz_clone_pixmap(fz_context *ctx, const fz_pixmap *old);
+ 
+ 	Never throws exceptions.
+ */
+-fz_pixmap *fz_keep_pixmap(fz_context *ctx, fz_pixmap *pix);
++FZ_FUNCTION fz_pixmap *fz_keep_pixmap(fz_context *ctx, fz_pixmap *pix);
+ 
+ /**
+ 	Decrement the reference count for the pixmap. When the
+@@ -196,7 +196,7 @@ fz_pixmap *fz_keep_pixmap(fz_context *ctx, fz_pixmap *pix);
+ 
+ 	Never throws exceptions.
+ */
+-void fz_drop_pixmap(fz_context *ctx, fz_pixmap *pix);
++FZ_FUNCTION void fz_drop_pixmap(fz_context *ctx, fz_pixmap *pix);
+ 
+ /**
+ 	Return the colorspace of a pixmap
+diff --git a/include/mupdf/fitz/stream.h b/include/mupdf/fitz/stream.h
+index 73268b9..fd38e8c 100644
+--- a/include/mupdf/fitz/stream.h
++++ b/include/mupdf/fitz/stream.h
+@@ -53,7 +53,7 @@ typedef struct fz_stream fz_stream;
+ 	as standard anyway (and in most cases, particularly for MacOS
+ 	and Linux, the encoding they use is UTF-8 anyway).
+ */
+-fz_stream *fz_open_file(fz_context *ctx, const char *filename);
++FZ_FUNCTION fz_stream *fz_open_file(fz_context *ctx, const char *filename);
+ 
+ /**
+ 	Do the same as fz_open_file, but delete the file upon close.
+@@ -100,7 +100,7 @@ const char *fz_stream_filename(fz_context *ctx, fz_stream *stm);
+ 	Returns pointer to newly created stream. May throw exceptions on
+ 	failure to allocate.
+ */
+-fz_stream *fz_open_memory(fz_context *ctx, const unsigned char *data, size_t len);
++FZ_FUNCTION fz_stream *fz_open_memory(fz_context *ctx, const unsigned char *data, size_t len);
+ 
+ /**
+ 	Open a buffer as a stream.
+@@ -111,7 +111,7 @@ fz_stream *fz_open_memory(fz_context *ctx, const unsigned char *data, size_t len
+ 	Returns pointer to newly created stream. May throw exceptions on
+ 	failure to allocate.
+ */
+-fz_stream *fz_open_buffer(fz_context *ctx, fz_buffer *buf);
++FZ_FUNCTION fz_stream *fz_open_buffer(fz_context *ctx, fz_buffer *buf);
+ 
+ /**
+ 	Attach a filter to a stream that will store any
+@@ -133,7 +133,7 @@ fz_stream *fz_open_leecher(fz_context *ctx, fz_stream *chain, fz_buffer *buf);
+ 
+ 	Never throws exceptions.
+ */
+-fz_stream *fz_keep_stream(fz_context *ctx, fz_stream *stm);
++FZ_FUNCTION fz_stream *fz_keep_stream(fz_context *ctx, fz_stream *stm);
+ 
+ /**
+ 	Decrements the reference count for a stream.
+@@ -143,7 +143,7 @@ fz_stream *fz_keep_stream(fz_context *ctx, fz_stream *stm);
+ 	releases the underlying resources that the stream is based upon
+ 	(depends on the method used to open the stream initially).
+ */
+-void fz_drop_stream(fz_context *ctx, fz_stream *stm);
++FZ_FUNCTION void fz_drop_stream(fz_context *ctx, fz_stream *stm);
+ 
+ /**
+ 	return the current reading position within a stream
+@@ -345,7 +345,7 @@ struct fz_stream
+ 	drop: Should clean up and free the internal state. May not
+ 	throw exceptions.
+ */
+-fz_stream *fz_new_stream(fz_context *ctx, void *state, fz_stream_next_fn *next, fz_stream_drop_fn *drop);
++FZ_FUNCTION fz_stream *fz_new_stream(fz_context *ctx, void *state, fz_stream_next_fn *next, fz_stream_drop_fn *drop);
+ 
+ /**
+ 	Attempt to read a stream into a buffer. If truncated
+diff --git a/include/mupdf/fitz/system.h b/include/mupdf/fitz/system.h
+index fea6960..b644020 100644
+--- a/include/mupdf/fitz/system.h
++++ b/include/mupdf/fitz/system.h
+@@ -111,7 +111,9 @@ typedef unsigned __int64 uint64_t;
+ 
+ /* We assume that pretty much any X86 or X64 machine has SSE these days. */
+ #ifndef ARCH_HAS_SSE
+-#if defined(_M_IX86) || defined(_M_AMD64) || defined(_M_X64)
++#if defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_AMD64) || defined(_M_X64))
++#define ARCH_HAS_SSE 1
++#elif defined(__SSE4_1__)
+ #define ARCH_HAS_SSE 1
+ #endif
+ #endif
+diff --git a/include/mupdf/fitz/util.h b/include/mupdf/fitz/util.h
+index 4a51794..23129d5 100644
+--- a/include/mupdf/fitz/util.h
++++ b/include/mupdf/fitz/util.h
+@@ -54,9 +54,9 @@ fz_display_list *fz_new_display_list_from_page_contents(fz_context *ctx, fz_page
+ 
+ 	Ownership of the pixmap is returned to the caller.
+ */
+-fz_pixmap *fz_new_pixmap_from_display_list(fz_context *ctx, fz_display_list *list, fz_matrix ctm, fz_colorspace *cs, int alpha);
+-fz_pixmap *fz_new_pixmap_from_page(fz_context *ctx, fz_page *page, fz_matrix ctm, fz_colorspace *cs, int alpha);
+-fz_pixmap *fz_new_pixmap_from_page_number(fz_context *ctx, fz_document *doc, int number, fz_matrix ctm, fz_colorspace *cs, int alpha);
++FZ_FUNCTION fz_pixmap *fz_new_pixmap_from_display_list(fz_context *ctx, fz_display_list *list, fz_matrix ctm, fz_colorspace *cs, int alpha);
++FZ_FUNCTION fz_pixmap *fz_new_pixmap_from_page(fz_context *ctx, fz_page *page, fz_matrix ctm, fz_colorspace *cs, int alpha);
++FZ_FUNCTION fz_pixmap *fz_new_pixmap_from_page_number(fz_context *ctx, fz_document *doc, int number, fz_matrix ctm, fz_colorspace *cs, int alpha);
+ 
+ /**
+ 	Render the page contents without annotations.

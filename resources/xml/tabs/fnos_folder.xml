@@ -1,0 +1,111 @@
+<brls:Box
+    axis="column"
+    width="auto"
+    height="auto"
+    paddingLeft="@style/main/content_padding_sides"
+    paddingRight="@style/main/content_padding_sides"
+    paddingTop="20"
+    paddingBottom="@style/main/content_padding_top_bottom">
+
+    <!-- fnTV 风格顶部导航与筛选栏 -->
+    <brls:Box
+        axis="row"
+        width="100%"
+        height="58"
+        alignItems="center"
+        justifyContent="spaceBetween">
+
+        <brls:Box
+            axis="row"
+            alignItems="center"
+            shrink="1">
+
+            <brls:Label
+                id="folder/title"
+                singleLine="true"
+                fontSize="26" />
+
+            <brls:Rectangle
+                id="folder/divider"
+                width="1"
+                height="20"
+                color="#4DFFFFFF"
+                marginLeft="14"
+                marginRight="14" />
+
+            <brls:Label
+                id="folder/subtitle"
+                singleLine="true"
+                text="最新入库"
+                fontSize="20"
+                textColor="@theme/font/white" />
+
+            <brls:Label
+                id="folder/count"
+                singleLine="true"
+                text=""
+                fontSize="16"
+                textColor="@theme/font/grey"
+                marginLeft="16" />
+
+        </brls:Box>
+
+        <brls:Box
+            axis="row"
+            alignItems="center">
+
+            <brls:Button
+                id="folder/btn_filter"
+                text="筛选 / 排序 (Y)"
+                height="38"
+                paddingLeft="16"
+                paddingRight="16"
+                cornerRadius="19"
+                style="primary" />
+
+        </brls:Box>
+
+    </brls:Box>
+
+    <brls:Rectangle
+        width="100%"
+        height="1"
+        color="#26FFFFFF"
+        marginTop="8"
+        marginBottom="12" />
+
+    <!-- 筛选条件激活时的摘要条 -->
+    <brls:Box
+        id="folder/filter_bar"
+        axis="row"
+        width="100%"
+        height="36"
+        alignItems="center"
+        visibility="gone"
+        paddingLeft="14"
+        paddingRight="14"
+        marginBottom="10"
+        cornerRadius="8"
+        backgroundColor="@theme/color/pill">
+
+        <brls:Label
+            text="筛选条件："
+            fontSize="15"
+            textColor="@theme/font/grey" />
+
+        <brls:Label
+            id="folder/filter_text"
+            singleLine="true"
+            fontSize="15"
+            grow="1" />
+
+    </brls:Box>
+
+    <RecyclingGrid
+        grow="1"
+        wireframe="false"
+        spanCount="@style/app/grid/6"
+        itemHeight="@style/app/video/height"
+        id="media/series" />
+
+</brls:Box>
